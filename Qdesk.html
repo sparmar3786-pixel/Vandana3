@@ -448,11 +448,11 @@ select:focus,input:focus{outline:none;border-color:var(--gamma)}
 
         <div class="card" style="margin-top:16px">
           <div class="ch">
-            <h2>Interactive MTF Entry / Taylor SL / Wall-Cap TP Calculator &amp; 08-Dec Live Playbook</h2>
-            <span class="tag ai" id="calcModeTag">LIVE AUTO-SYNC</span>
+            <h2>Interactive MTF Entry / Taylor SL / Wall-Cap TP Calculator &amp; Live Playbook</h2>
+            <span class="tag ai" id="calcModeTag">AWAITING LIVE API</span>
             <div class="sp"></div>
-            <button class="btn sm" id="btnSyncCalc">⟳ Sync Live Setup</button>
-            <button class="btn sm" id="btnLoad08DecPreset">⚡ Load 08-Dec Pattern</button>
+            <button class="btn sm" id="btnSyncCalc">⟳ Sync Angel One Live</button>
+            <button class="btn sm" id="btnLoad08DecPreset">⚡ Test 08-Dec Case</button>
           </div>
           <div class="cb" id="slTpCalcBox"></div>
         </div>
@@ -717,11 +717,11 @@ select:focus,input:focus{outline:none;border-color:var(--gamma)}
             <div class="g4">
               <div class="fld"><label>Index (Lot)</label><select id="mlSym"><option value="NIFTY">NIFTY (65 · step 50)</option><option value="BANKNIFTY">BANKNIFTY (30 · step 100)</option><option value="FINNIFTY">FINNIFTY (60 · step 50)</option></select></div>
               <div class="fld"><label>Strategy</label><select id="mlStrat"><option value="BULL_CALL_SPREAD">Bull Call Spread</option><option value="BEAR_PUT_SPREAD">Bear Put Spread</option><option value="IRON_CONDOR">Iron Condor</option><option value="IRON_BUTTERFLY">Iron Butterfly</option><option value="LONG_STRADDLE">Long Straddle</option><option value="LONG_STRANGLE">Long Strangle</option><option value="CALL_RATIO_1_2">Call Ratio 1:2</option></select></div>
-              <div class="fld"><label>Spot</label><input type="number" id="mlSpot" value="25765" step="10" /></div>
-              <div class="fld"><label>ATM Strike</label><input type="number" id="mlStrike" value="25750" step="50" /></div>
+              <div class="fld"><label>Spot</label><input type="number" id="mlSpot" value="" placeholder="Live Angel API" step="10" /></div>
+              <div class="fld"><label>ATM Strike</label><input type="number" id="mlStrike" value="" placeholder="Live Angel API" step="50" /></div>
               <div class="fld"><label>Wing Width (Steps)</label><input type="number" id="mlWidth" value="3" min="1" max="10" step="1" /></div>
-              <div class="fld"><label>IV %</label><input type="number" id="mlIv" value="16.5" step="0.5" min="4" max="120" /></div>
-              <div class="fld"><label>DTE Days</label><input type="number" id="mlDte" value="2" step="0.25" min="0.05" max="45" /></div>
+              <div class="fld"><label>IV %</label><input type="number" id="mlIv" value="" placeholder="Live IV %" step="0.5" min="4" max="120" /></div>
+              <div class="fld"><label>DTE Days</label><input type="number" id="mlDte" value="" placeholder="Auto DTE" step="0.25" min="0.05" max="45" /></div>
               <div class="fld"><label>Lots</label><input type="number" id="mlLots" value="2" min="1" max="50" step="1" /></div>
             </div>
             <div id="mlOut" style="margin-top:8px"></div>
@@ -757,34 +757,31 @@ select:focus,input:focus{outline:none;border-color:var(--gamma)}
         </div>
         <div class="card" style="margin-top:16px">
           <div class="ch">
-            <h2>Sahi &amp; Groww Terminal Pin-Point Bridge · Ask/Bid Depth, OI Unit Normalizer &amp; Charge-Drag Auditor</h2>
-            <span class="tag ai" id="brkTag">audit</span>
+            <h2>Live Order-Book Depth, OI Unit Normalizer &amp; Real Broker Ledger Auditor</h2>
+            <span class="tag ai" id="brkTag">awaiting live</span>
             <div class="sp"></div>
-            <button class="btn sm pri" id="brkLoadObs">⟳ Load Observed Sahi + Groww Data</button>
+            <button class="btn sm pri" id="brkLoadObs">⟳ Load Reference Snapshot</button>
           </div>
           <div class="cb">
             <div class="g4">
               <div class="fld"><label>Terminal Format</label><select id="brkSource"><option value="SAHI">SAHI (Units OI/Depth)</option><option value="GROWW">GROWW (Lots OI)</option></select></div>
-              <div class="fld"><label>Gross F&amp;O P&amp;L ₹</label><input type="number" id="brkGross" value="4298.25" step="10" /></div>
-              <div class="fld"><label>Total Charges ₹</label><input type="number" id="brkCharges" value="3819.65" step="10" /></div>
-              <div class="fld"><label>NIFTY Spot</label><input type="number" id="brkSpot" value="25921.20" step="1" /></div>
-              <div class="fld"><label>Strike / Side</label><input type="number" id="brkStrike" value="25900" step="50" /></div>
-              <div class="fld"><label>Option LTP ₹</label><input type="number" id="brkLtp" value="82.35" step="0.5" /></div>
-              <div class="fld"><label>ATP (VWAP) ₹</label><input type="number" id="brkAtp" value="55.10" step="0.5" /></div>
-              <div class="fld"><label>OI (Raw)</label><input type="number" id="brkOi" value="8002800" step="6500" /></div>
-              <div class="fld"><label>Change in OI (Raw)</label><input type="number" id="brkDoi" value="2142725" step="6500" /></div>
-              <div class="fld"><label>Total Buy Qty (TBQ)</label><input type="number" id="brkTbq" value="476515" step="1000" /></div>
-              <div class="fld"><label>Total Sell Qty (TSQ)</label><input type="number" id="brkTsq" value="604695" step="1000" /></div>
-              <div class="fld"><label>ATM IV %</label><input type="number" id="brkIv" value="16.4" step="0.2" /></div>
+              <div class="fld"><label>Gross F&amp;O P&amp;L ₹</label><input type="number" id="brkGross" value="" placeholder="0" step="10" /></div>
+              <div class="fld"><label>Total Charges ₹</label><input type="number" id="brkCharges" value="" placeholder="0" step="10" /></div>
+              <div class="fld"><label>NIFTY Spot</label><input type="number" id="brkSpot" value="" placeholder="Live Angel API" step="1" /></div>
+              <div class="fld"><label>Strike / Side</label><input type="number" id="brkStrike" value="" placeholder="Live ATM" step="50" /></div>
+              <div class="fld"><label>Option LTP ₹</label><input type="number" id="brkLtp" value="" placeholder="Live LTP" step="0.5" /></div>
+              <div class="fld"><label>ATP (VWAP) ₹</label><input type="number" id="brkAtp" value="" placeholder="Live ATP" step="0.5" /></div>
+              <div class="fld"><label>OI (Raw)</label><input type="number" id="brkOi" value="" placeholder="Live OI" step="6500" /></div>
+              <div class="fld"><label>Change in OI (Raw)</label><input type="number" id="brkDoi" value="" placeholder="Live ΔOI" step="6500" /></div>
+              <div class="fld"><label>Total Buy Qty (TBQ)</label><input type="number" id="brkTbq" value="" placeholder="Live TBQ" step="1000" /></div>
+              <div class="fld"><label>Total Sell Qty (TSQ)</label><input type="number" id="brkTsq" value="" placeholder="Live TSQ" step="1000" /></div>
+              <div class="fld"><label>ATM IV %</label><input type="number" id="brkIv" value="" placeholder="Live IV %" step="0.2" /></div>
             </div>
             <div class="g2e" style="margin-top:8px">
-              <div class="fld"><label>5-Level Bids (price:qty, ...)</label><input type="text" id="brkBids5" value="81.65:325, 81.60:195, 81.40:65, 81.35:1625, 81.30:260" /></div>
-              <div class="fld"><label>5-Level Asks (price:qty, ...)</label><input type="text" id="brkAsks5" value="82.30:260, 82.35:325, 82.40:195, 82.55:260, 82.60:260" /></div>
+              <div class="fld"><label>5-Level Bids (price:qty, ...)</label><input type="text" id="brkBids5" value="" placeholder="Auto-filled from Angel One Live 5-Depth or manual" /></div>
+              <div class="fld"><label>5-Level Asks (price:qty, ...)</label><input type="text" id="brkAsks5" value="" placeholder="Auto-filled from Angel One Live 5-Depth or manual" /></div>
             </div>
-            <textarea id="brkLedgerText" rows="3" placeholder="Groww / Sahi F&amp;O P&amp;L rows paste karein (Contract | Qty | P&amp;L)" style="width:100%;margin-top:8px;background:#091322;border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:7px;font-family:'JetBrains Mono',monospace;font-size:11px">NIFTY 09 JUN 26 23200 Put | 390 | -305.50
-NIFTY 09 JUN 26 23250 Call | 130 | 230.75
-NIFTY 30 JUN 26 23850 Call | 65 | 425.75
-SENSEX 23 JUL 26 76400 Call | 80 | 568.00</textarea>
+            <textarea id="brkLedgerText" rows="3" placeholder="Real Groww / Sahi F&amp;O P&amp;L rows yahan paste karein (Contract | Qty | P&amp;L) — koi default/fake ledger pre-loaded nahi hai" style="width:100%;margin-top:8px;background:#091322;border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:7px;font-family:'JetBrains Mono',monospace;font-size:11px"></textarea>
             <div id="brkOut" style="margin-top:10px"></div>
           </div>
         </div>
@@ -9969,7 +9966,54 @@ ${msg}`).then((st) => {
       }
     };
     const targets = onlyKeys && onlyKeys.length ? onlyKeys : KEYS;
+    const nowMs = Date.now();
+    const todayStr = istDateKey(nowMs);
+    const masterObj = S.master;
+    if (!masterObj) return;
     for (const k of targets) {
+      const univ = masterObj.u[k];
+      if (univ) {
+        const fTok = univ.futs[0]?.token;
+        const fq = fTok ? S.quotes[fTok] : null;
+        if (fq?.oi != null && fq.oi > 0) {
+          const oh = S.oiHist[k] = S.oiHist[k] || [];
+          if (oh.length && istDateKey(oh[oh.length - 1].t) !== todayStr) oh.length = 0;
+          if (!oh.length || nowMs - oh[oh.length - 1].t >= 2e4) {
+            oh.push({ t: nowMs, oi: fq.oi });
+            if (oh.length > 300) oh.shift();
+          }
+        }
+        const sp = spotOf(masterObj, S.quotes, k, S.cfg.expIdx);
+        const expMs = activeExpiryMs(masterObj, k, S.cfg.expIdx);
+        if (sp && sp > 0 && expMs) {
+          const atmStrike = Math.round(sp / univ.step) * univ.step;
+          const ceO = univ.opts.find((o) => o.expMs === expMs && o.k === atmStrike && o.type === "CE");
+          const peO = univ.opts.find((o) => o.expMs === expMs && o.k === atmStrike && o.type === "PE");
+          const cq = ceO ? S.quotes[ceO.token] : null;
+          const pq = peO ? S.quotes[peO.token] : null;
+          if (cq && cq.ltp > 0 && pq && pq.ltp > 0) {
+            const stPx = +(cq.ltp + pq.ltp).toFixed(2);
+            const vol = (cq.vol ?? 0) + (pq.vol ?? 0);
+            const skey = `${k}|${expMs}|${atmStrike}`;
+            const ss = S.straddleSeries[skey] = S.straddleSeries[skey] || [];
+            const lastS = ss[ss.length - 1];
+            const barBucket = Math.floor(nowMs / 6e4) * 6e4;
+            if (!lastS || lastS.t !== barBucket) {
+              const dVol = lastS ? Math.max(1, vol - lastS.cvTotal) : 1;
+              ss.push({ t: barBucket, o: stPx, h: stPx, l: stPx, c: stPx, vw: stPx, w: dVol, cvTotal: vol });
+              if (ss.length > 240) ss.shift();
+            } else {
+              lastS.h = Math.max(lastS.h, stPx);
+              lastS.l = Math.min(lastS.l, stPx);
+              lastS.c = stPx;
+              const dVol = Math.max(1, vol - lastS.cvTotal);
+              lastS.vw = (lastS.vw * lastS.w + stPx * dVol) / (lastS.w + dVol);
+              lastS.w += dVol;
+              lastS.cvTotal = vol;
+            }
+          }
+        }
+      }
       const res = evaluateFullUnderlying({
         k,
         master: S.master,
@@ -10179,6 +10223,8 @@ ${msg}`).then((st) => {
     const now = Date.now();
     const p = (ms) => `${getIstParts(ms).dateStr} ${getIstParts(ms).hm}`;
     const from5m = p(now - 7 * 86400 * 1e3);
+    const from1h = p(now - 30 * 86400 * 1e3);
+    const from1d = p(now - 90 * 86400 * 1e3);
     const toNow = p(now);
     await Promise.all(
       KEYS.map(async (k) => {
@@ -10188,6 +10234,21 @@ ${msg}`).then((st) => {
             body: JSON.stringify({ symbol: k, fromdate: from5m, todate: toNow, interval: "FIVE_MINUTE", exchange: "NFO" })
           });
           if (Array.isArray(res.bars) && res.bars.length) S.candles[k] = res.bars;
+        } catch {
+        }
+        try {
+          const [r1h, r1d] = await Promise.all([
+            apiJson("/api/market/candles", {
+              method: "POST",
+              body: JSON.stringify({ symbol: k, fromdate: from1h, todate: toNow, interval: "ONE_HOUR", exchange: "NFO" })
+            }).catch(() => ({ bars: [] })),
+            apiJson("/api/market/candles", {
+              method: "POST",
+              body: JSON.stringify({ symbol: k, fromdate: from1d, todate: toNow, interval: "ONE_DAY", exchange: "NSE" })
+            }).catch(() => ({ bars: [] }))
+          ]);
+          if (Array.isArray(r1h.bars) && r1h.bars.length) S.htfCandles[k].h1 = r1h.bars;
+          if (Array.isArray(r1d.bars) && r1d.bars.length) S.htfCandles[k].d1 = r1d.bars;
         } catch {
         }
       })
@@ -10336,7 +10397,7 @@ ${msg}`).then((st) => {
       try {
         const now = Date.now();
         const wsHealthy = S.cfg.transport === "ws" && S.wsStatus === "open";
-        if (wsHealthy && now - lastWsRestSyncAt < 45e3) {
+        if (wsHealthy && now - lastWsRestSyncAt < 6e4) {
           ensureWsSubscriptionFresh();
           await monitorClientOpenPositions();
           await maybeAutoExecuteClient();
@@ -11475,118 +11536,7 @@ ${msg}`).then((st) => {
     }
     drawOIChart($("#cvOI"), exp);
     updateComplexCalculators();
-    function updateBrokerBridge2() {
-      const out = $("#brkOut");
-      const tag = $("#brkTag");
-      if (!out || !tag) return;
-      const parseLadder = (raw) => raw.split(",").map((p) => p.trim().split(":")).filter((x) => x.length >= 2).map((x) => ({ price: Number(x[0]), qty: Number(x[1]) })).filter((x) => Number.isFinite(x.price) && x.price > 0 && Number.isFinite(x.qty) && x.qty >= 0);
-      const source = $("#brkSource")?.value || "SAHI";
-      const audit = analyzeBrokerPnlLedger({
-        grossRealizedInr: Number($("#brkGross")?.value) || 0,
-        totalChargesInr: Number($("#brkCharges")?.value) || 0,
-        lotSize: 65,
-        samplePremium: Number($("#brkLtp")?.value) || 82.35,
-        rawLedgerText: $("#brkLedgerText")?.value || ""
-      });
-      const snap = analyzeBrokerTerminalSnapshot({
-        source,
-        symbol: "NIFTY",
-        spot: Number($("#brkSpot")?.value) || 25921.2,
-        strike: Number($("#brkStrike")?.value) || 25900,
-        optionType: "CE",
-        ltp: Number($("#brkLtp")?.value) || 82.35,
-        atp: Number($("#brkAtp")?.value) || 55.1,
-        oi: Number($("#brkOi")?.value) || 8002800,
-        doi: Number($("#brkDoi")?.value) || 2142725,
-        volume: 396422910,
-        lotSize: 65,
-        dteDays: 1,
-        ivPct: Number($("#brkIv")?.value) || 16.4,
-        tbq: Number($("#brkTbq")?.value) || 476515,
-        tsq: Number($("#brkTsq")?.value) || 604695,
-        bids: parseLadder($("#brkBids5")?.value || ""),
-        asks: parseLadder($("#brkAsks5")?.value || ""),
-        callTotalOiLakh: 736.55,
-        putTotalOiLakh: 503.25,
-        maxPain: 25800,
-        oiSupport: 25700,
-        oiResistance: 26e3,
-        atmStraddle: 177
-      });
-      tag.textContent = `${audit.diagnosis} \xB7 ${audit.chargeDragPct}% Drag`;
-      out.innerHTML = `
-    <div class="sg">
-      ${statCard("Charge Drag %", `${audit.chargeDragPct}% (Churn ${audit.smallScalpCount})`, audit.diagnosis === "SEVERE_CHURN_LEAK" ? "#FF4757" : audit.diagnosis === "MODERATE_DRAG" ? "#FFB020" : "#19E68C", true)}
-      ${statCard("Net Realized", `\u20B9${fmt(audit.netPnlInr, 2)}`, audit.netPnlInr > 0 ? "#00F5D0" : "#FF4757", true)}
-      ${statCard("Sahi vs Groww Save", `~\u20B9${fmt(audit.sahiSavingsInr, 0)}`, "#19E68C", true)}
-      ${statCard("Min Target (3.5\xD7 Cost)", `\u20B9${audit.minRecommendedProfitPerLotInr}/lot (+${snap.minOptMoveToBeatCostPts} pts)`, "#FFB020", true)}
-      ${statCard("Unit-Norm OI", `${snap.normalizedOiLots.toLocaleString()}L (${(snap.normalizedOiUnits / 1e5).toFixed(1)}L qty)`, "#3B9EFF", true)}
-      ${statCard("ATP Buyer Control", `${sgn(snap.atpBiasPct, 1)}% (${snap.buyerControlState})`, snap.atpBiasPct >= 0 ? "#19E68C" : "#FF4757", true)}
-      ${statCard("Top-5 vs Macro OBI", `${snap.top5Obi} vs ${snap.orderBookObi} (${snap.depthDivergence})`, snap.depthDivergence === "BULL_ABSORPTION" ? "#19E68C" : "#FFB020", true)}
-      ${statCard("Microprice / Wall", `${snap.microprice != null ? `\u20B9${snap.microprice}` : "\u2014"} \xB7 ${snap.bestBidWall ? `${snap.bestBidWall.qty}@${snap.bestBidWall.price}` : "\u2014"}`, "#C084FC", true)}
-    </div>
-    <div class="diag ${audit.diagnosis === "SEVERE_CHURN_LEAK" ? "bad" : "warn"}" style="margin-top:8px">
-      <b>Account &amp; Pin-Point Edge Rules</b>
-      <span>${audit.actionableRules.concat(snap.notes).map((r) => esc(r)).join(" \xB7 ")}</span>
-    </div>
-  `;
-    }
-    ["#brkSource", "#brkGross", "#brkCharges", "#brkSpot", "#brkStrike", "#brkLtp", "#brkAtp", "#brkOi", "#brkDoi", "#brkTbq", "#brkTsq", "#brkIv", "#brkBids5", "#brkAsks5", "#brkLedgerText"].forEach((id) => {
-      $(id)?.addEventListener("input", updateBrokerBridge2);
-      $(id)?.addEventListener("change", updateBrokerBridge2);
-    });
-    $("#brkLoadObs")?.addEventListener("click", () => {
-      $("#brkSource").value = "SAHI";
-      $("#brkGross").value = "4298.25";
-      $("#brkCharges").value = "3819.65";
-      $("#brkSpot").value = "25921.20";
-      $("#brkStrike").value = "25900";
-      $("#brkLtp").value = "82.35";
-      $("#brkAtp").value = "55.10";
-      $("#brkOi").value = "8002800";
-      $("#brkDoi").value = "2142725";
-      $("#brkTbq").value = "476515";
-      $("#brkTsq").value = "604695";
-      $("#brkIv").value = "16.4";
-      $("#brkBids5").value = "81.65:325, 81.60:195, 81.40:65, 81.35:1625, 81.30:260";
-      $("#brkAsks5").value = "82.30:260, 82.35:325, 82.40:195, 82.55:260, 82.60:260";
-      $("#brkLedgerText").value = [
-        "NIFTY 09 JUN 26 23200 Put | 390 | -305.50",
-        "NIFTY 09 JUN 26 23250 Call | 130 | 230.75",
-        "NIFTY 30 JUN 26 23850 Call | 65 | 425.75",
-        "SENSEX 23 JUL 26 76400 Call | 80 | 568.00"
-      ].join("\n");
-      updateBrokerBridge2();
-      toast("Observed Groww P&L + Sahi 5-Level Depth 25900CE snapshot loaded", "g");
-    });
-    updateBrokerBridge2();
-    $("#h5YrRun")?.addEventListener("click", () => {
-      if (!S.hist.bars.length && !seedBacktestFromLocalCandles(S.hist.sym)) {
-        return toast("Pehle 1Y/5Y Spot history load karein ya 5-Year CSV upload karein", "w");
-      }
-      S.hist.fiveYrReport = runFiveYearMultiRegimeSuite(S.hist.bars, H_LOT());
-      renderBacktestTab();
-      toast(
-        `5Y Optimizer: ${S.hist.fiveYrReport.bestConfig?.id ?? "No fit"} (PBO ${S.hist.fiveYrReport.cscv.pboPct}%)`,
-        S.hist.fiveYrReport.bestConfig?.passedProfitGates ? "g" : "w"
-      );
-    });
-    $("#hCsvFile")?.addEventListener("change", (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const parsed = parseHistoricalOhlcvCsv(String(r.result || ""));
-        if (parsed.length < 30) return toast("CSV me kam se kam 30 OHLCV rows chahiye", "e");
-        S.hist.bars = parsed;
-        S.hist.date = getIstParts(parsed[parsed.length - 1].t).dateStr;
-        evaluateFullReplay();
-        S.hist.fiveYrReport = runFiveYearMultiRegimeSuite(parsed, H_LOT());
-        renderBacktestTab();
-        toast(`5-Year Historical CSV loaded: ${parsed.length} bars \xB7 Profit Matrix ready`, "g");
-      };
-      r.readAsText(f);
-    });
+    updateBrokerBridge();
   }
   function renderScreenTab() {
     const ev = S.evals[S.scSym];
@@ -11924,6 +11874,8 @@ ${msg}`).then((st) => {
     else if (activeTab === "hist") renderHistoryTab();
     else if (activeTab === "bt") renderBacktestTab();
     else if (activeTab === "learn") renderLearnTab();
+    else if (activeTab === "alerts") renderAlertsTab();
+    else if (activeTab === "ai") refreshAiContextBox();
     else if (activeTab === "ops") renderOpsTab();
     renderGateRail();
   }
@@ -12007,14 +11959,22 @@ ${msg}`).then((st) => {
       hCur.value = String(H.cur);
     }
   }
-  async function refreshAiContextBox() {
+  var lastAiCtxAt = 0;
+  var aiCtxInFlight = false;
+  async function refreshAiContextBox(force = false) {
     const box = $("#ctxBox");
     if (!box) return;
+    const now = Date.now();
+    if (aiCtxInFlight || !force && now - lastAiCtxAt < 15e3) return;
+    aiCtxInFlight = true;
+    lastAiCtxAt = now;
     try {
       const ctx = await apiJson("/api/ai/context");
       box.textContent = JSON.stringify(ctx, null, 2);
     } catch {
       box.textContent = JSON.stringify({ connected: S.connected, daily: S.daily, evals: S.evals }, null, 2);
+    } finally {
+      aiCtxInFlight = false;
     }
   }
   function gotoTab(v) {
@@ -12026,7 +11986,7 @@ ${msg}`).then((st) => {
     if (v === "trade") refreshPortfolio();
     if (v === "surface" && S.connected && !S.surfaceFetched[S.sfSym]) fetchSurfaceFor(S.sfSym, false);
     if (v === "bt" && !S.hist.bars.length) seedBacktestFromLocalCandles(S.hist.sym);
-    if (v === "ai") refreshAiContextBox();
+    if (v === "ai") refreshAiContextBox(true);
     renderActiveView();
   }
   function segInit(el, cur, cb, items = KEYS) {
@@ -12325,16 +12285,31 @@ Kya aap live trading ARM karna chahte hain?`
     const wiOut = $("#wiOut");
     const psOut = $("#psOut");
     if (!mlOut && !wiOut && !psOut) return;
-    const symVal = $("#mlSym")?.value || "NIFTY";
-    const lotSize = symVal === "BANKNIFTY" ? 30 : symVal === "FINNIFTY" ? 60 : 65;
+    const symVal = $("#mlSym")?.value || S.chSym || "NIFTY";
+    const liveEv = S.evals[symVal === "BANKNIFTY" ? "BANKNIFTY" : "NIFTY"];
+    const lotSize = symVal === "BANKNIFTY" ? 30 : 65;
     const step = symVal === "BANKNIFTY" ? 100 : 50;
     const template = $("#mlStrat")?.value || "BULL_CALL_SPREAD";
-    const spot = Number($("#mlSpot")?.value) || 25765;
-    const atmStrike = Number($("#mlStrike")?.value) || Math.round(spot / step) * step;
+    let spot = Number($("#mlSpot")?.value) || 0;
+    let atmStrike = Number($("#mlStrike")?.value) || 0;
     const wingWidthSteps = Number($("#mlWidth")?.value) || 3;
-    const ivPct = Number($("#mlIv")?.value) || 16.5;
-    const dteDays = Number($("#mlDte")?.value) || 2;
+    let ivPct = Number($("#mlIv")?.value) || 0;
+    let dteDays = Number($("#mlDte")?.value) || 0;
     const lots = Math.max(1, Number($("#mlLots")?.value) || 2);
+    if (!(spot > 0) && liveEv?.l1?.spot) {
+      spot = +liveEv.l1.spot.toFixed(1);
+      if (!atmStrike) atmStrike = liveEv.l1.atm ?? Math.round(spot / step) * step;
+      if (!(ivPct > 0) && liveEv.exp?.ivMed) ivPct = +(liveEv.exp.ivMed * 100).toFixed(1);
+      if (!(dteDays > 0) && liveEv.exp?.dte) dteDays = +liveEv.exp.dte.toFixed(2);
+    }
+    if (!(spot > 0) || !(ivPct > 0) || !(dteDays > 0)) {
+      if ($("#mlTag")) $("#mlTag").textContent = "AWAITING LIVE API";
+      if (mlOut) mlOut.innerHTML = '<div class="empty">Angel One connect karein (ya Sync Live dabayein) \u2014 koi fake/simulated Spot ya IV pre-loaded nahi hai.</div>';
+      if (wiOut) wiOut.innerHTML = '<div class="empty">Real Spot/IV aane par Taylor What-If scenario calculate hoga.</div>';
+      if (psOut) psOut.innerHTML = '<div class="empty">Real Option/IV data ke baad Kelly sizing show hogi.</div>';
+      return;
+    }
+    if (!atmStrike) atmStrike = Math.round(spot / step) * step;
     if (mlOut) {
       const legs = buildTemplateLegs({ template, atmStrike, step, wingWidthSteps, ivPct, dteDays, lots });
       const res = evaluateMultiLegPayoff({ template, legs, spot, lotSize });
@@ -12434,37 +12409,53 @@ Kya aap live trading ARM karna chahte hain?`
     if (!out || !tag) return;
     const parseLadder = (raw) => raw.split(",").map((p) => p.trim().split(":")).filter((x) => x.length >= 2).map((x) => ({ price: Number(x[0]), qty: Number(x[1]) })).filter((x) => Number.isFinite(x.price) && x.price > 0 && Number.isFinite(x.qty) && x.qty >= 0);
     const source = $("#brkSource")?.value || "SAHI";
+    const liveEv = S.evals[S.chSym];
+    const liveAtmRow = liveEv?.l1?.rows?.find((r) => r.k === liveEv.l1.atm);
+    const liveLeg = liveAtmRow?.ce ?? liveAtmRow?.pe ?? null;
+    const grossIn = Number($("#brkGross")?.value) || 0;
+    const chargesIn = Number($("#brkCharges")?.value) || 0;
+    const rawLedger = ($("#brkLedgerText")?.value || "").trim();
+    const inSpot = Number($("#brkSpot")?.value) || liveEv?.l1?.spot || 0;
+    const inStrike = Number($("#brkStrike")?.value) || liveLeg?.strike || 0;
+    const inLtp = Number($("#brkLtp")?.value) || liveLeg?.ltp || 0;
+    if (!(inSpot > 0) && !(inLtp > 0) && !rawLedger) {
+      tag.textContent = S.connected ? "AWAITING QUOTES" : "AWAITING LIVE API";
+      out.innerHTML = '<div class="empty">Angel One live depth/OI quotes aane par auto-analyze hoga (ya apni real order depth/ledger paste karein \u2014 zero fake data).</div>';
+      return;
+    }
     const audit = analyzeBrokerPnlLedger({
-      grossRealizedInr: Number($("#brkGross")?.value) || 0,
-      totalChargesInr: Number($("#brkCharges")?.value) || 0,
-      lotSize: 65,
-      samplePremium: Number($("#brkLtp")?.value) || 82.35,
-      rawLedgerText: $("#brkLedgerText")?.value || ""
+      grossRealizedInr: grossIn,
+      totalChargesInr: chargesIn,
+      lotSize: liveEv?.exp?.lot || (S.chSym === "BANKNIFTY" ? 30 : 65),
+      samplePremium: inLtp || 100,
+      rawLedgerText: rawLedger
     });
+    const liveBids = liveLeg?.bids?.length ? liveLeg.bids : parseLadder($("#brkBids5")?.value || "");
+    const liveAsks = liveLeg?.asks?.length ? liveLeg.asks : parseLadder($("#brkAsks5")?.value || "");
     const snap = analyzeBrokerTerminalSnapshot({
       source,
-      symbol: "NIFTY",
-      spot: Number($("#brkSpot")?.value) || 25921.2,
-      strike: Number($("#brkStrike")?.value) || 25900,
-      optionType: "CE",
-      ltp: Number($("#brkLtp")?.value) || 82.35,
-      atp: Number($("#brkAtp")?.value) || 55.1,
-      oi: Number($("#brkOi")?.value) || 8002800,
-      doi: Number($("#brkDoi")?.value) || 2142725,
-      volume: 396422910,
-      lotSize: 65,
-      dteDays: 1,
-      ivPct: Number($("#brkIv")?.value) || 16.4,
-      tbq: Number($("#brkTbq")?.value) || 476515,
-      tsq: Number($("#brkTsq")?.value) || 604695,
-      bids: parseLadder($("#brkBids5")?.value || ""),
-      asks: parseLadder($("#brkAsks5")?.value || ""),
-      callTotalOiLakh: 736.55,
-      putTotalOiLakh: 503.25,
-      maxPain: 25800,
-      oiSupport: 25700,
-      oiResistance: 26e3,
-      atmStraddle: 177
+      symbol: S.chSym,
+      spot: inSpot,
+      strike: inStrike,
+      optionType: liveLeg?.type || "CE",
+      ltp: inLtp,
+      atp: Number($("#brkAtp")?.value) || liveLeg?.atp || inLtp,
+      oi: Number($("#brkOi")?.value) || liveLeg?.oi || 0,
+      doi: Number($("#brkDoi")?.value) || liveLeg?.doi || 0,
+      volume: liveLeg?.vol || 0,
+      lotSize: liveEv?.exp?.lot || (S.chSym === "BANKNIFTY" ? 30 : 65),
+      dteDays: liveEv?.exp?.dte ?? 1,
+      ivPct: Number($("#brkIv")?.value) || (liveEv?.exp?.ivMed ? +(liveEv.exp.ivMed * 100).toFixed(1) : 14),
+      tbq: Number($("#brkTbq")?.value) || liveLeg?.tbq || 0,
+      tsq: Number($("#brkTsq")?.value) || liveLeg?.tsq || 0,
+      bids: liveBids,
+      asks: liveAsks,
+      callTotalOiLakh: liveEv?.l1?.ceOi ? +(liveEv.l1.ceOi / 1e5).toFixed(2) : 0,
+      putTotalOiLakh: liveEv?.l1?.peOi ? +(liveEv.l1.peOi / 1e5).toFixed(2) : 0,
+      maxPain: liveEv?.exp?.maxPain ?? 0,
+      oiSupport: liveEv?.exp?.putWall ?? 0,
+      oiResistance: liveEv?.exp?.callWall ?? 0,
+      atmStraddle: liveEv?.l1?.straddle ?? 0
     });
     tag.textContent = `${audit.diagnosis} \xB7 ${audit.chargeDragPct}% Drag`;
     out.innerHTML = `
@@ -13497,18 +13488,18 @@ Kya aap live trading ARM karna chahte hain?`
     dirty: false,
     sym: "NIFTY",
     side: "BUY_PE",
-    spot: 25942.5,
-    entry: 112,
-    delta: 0.52,
-    gamma: 24e-4,
-    theta: -36,
-    atr: 34,
+    spot: 0,
+    entry: 0,
+    delta: 0.5,
+    gamma: 2e-3,
+    theta: -25,
+    atr: 0,
     slMult: 1.2,
     tpR: 2.2,
-    dte: 0.25,
-    netGexCr: -4500,
-    callWall: 26e3,
-    putWall: 25850,
+    dte: 1,
+    netGexCr: 0,
+    callWall: 0,
+    putWall: 0,
     lots: 1
   };
   function syncCalcFromLive() {
@@ -13529,11 +13520,11 @@ Kya aap live trading ARM karna chahte hain?`
       minOptionPremium: 12,
       maxSpreadPct: 2.5
     });
-    calcState.spot = +(ev.exp.spot || ev.l1.spot || calcState.spot).toFixed(1);
+    calcState.spot = +(ev.exp.spot || ev.l1.spot || 0).toFixed(1);
     calcState.atr = +(ev.l1.atr || calcState.spot * 16e-4).toFixed(1);
     calcState.netGexCr = +(ev.exp.netGex / 1e7).toFixed(0);
-    calcState.callWall = ev.exp.callWall ?? calcState.callWall;
-    calcState.putWall = ev.exp.putWall ?? calcState.putWall;
+    calcState.callWall = ev.exp.callWall ?? 0;
+    calcState.putWall = ev.exp.putWall ?? 0;
     calcState.dte = +ev.exp.dte.toFixed(2);
     if (plan?.ok) {
       calcState.side = plan.side;
@@ -13542,6 +13533,10 @@ Kya aap live trading ARM karna chahte hain?`
       calcState.gamma = plan.greekProfile?.gamma ?? 2e-3;
       calcState.theta = plan.greekProfile?.theta ?? -28;
       calcState.lots = plan.lots;
+    } else {
+      const atmRow = ev.l1.rows?.find((r) => r.k === ev.l1.atm);
+      const atmLeg = atmRow?.ce ?? atmRow?.pe ?? null;
+      if (atmLeg?.ltp && atmLeg.ltp > 0) calcState.entry = +atmLeg.ltp.toFixed(2);
     }
   }
   function renderSlTpCalculator(forceSync = false) {
@@ -13550,6 +13545,28 @@ Kya aap live trading ARM karna chahte hain?`
     if (forceSync) calcState.dirty = false;
     if (!calcState.dirty) syncCalcFromLive();
     const ev = S.evals[calcState.sym];
+    const hasReal = calcState.spot > 0 && calcState.entry > 0;
+    const tag = $("#calcModeTag");
+    if (tag) tag.textContent = calcState.dirty ? "MANUAL WHAT-IF" : hasReal ? "LIVE ANGEL ONE SYNC" : "AWAITING LIVE API";
+    const fieldsHtml = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:10px">
+      <div class="fld"><label>Symbol</label><select data-calc="sym"><option value="NIFTY" ${calcState.sym === "NIFTY" ? "selected" : ""}>NIFTY (65)</option><option value="BANKNIFTY" ${calcState.sym === "BANKNIFTY" ? "selected" : ""}>BANKNIFTY (30)</option></select></div>
+      <div class="fld"><label>Side</label><select data-calc="side"><option value="BUY_CE" ${calcState.side === "BUY_CE" ? "selected" : ""}>\u25B2 BUY CE</option><option value="BUY_PE" ${calcState.side === "BUY_PE" ? "selected" : ""}>\u25BC BUY PE</option></select></div>
+      <div class="fld"><label>Spot</label><input type="number" step="0.5" data-calc="spot" placeholder="Live Angel API" value="${calcState.spot || ""}" /></div>
+      <div class="fld"><label>Entry \u20B9</label><input type="number" step="0.5" data-calc="entry" placeholder="Live Option LTP" value="${calcState.entry || ""}" /></div>
+      <div class="fld"><label>|Delta|</label><input type="number" step="0.02" min="0.15" max="0.95" data-calc="delta" value="${calcState.delta}" /></div>
+      <div class="fld"><label>5m ATR (pt)</label><input type="number" step="1" min="1" data-calc="atr" placeholder="Auto ATR" value="${calcState.atr || ""}" /></div>
+      <div class="fld"><label>SL \xD7 ATR</label><input type="number" step="0.1" min="0.6" max="3" data-calc="slMult" value="${calcState.slMult}" /></div>
+      <div class="fld"><label>Net GEX Cr</label><input type="number" step="500" data-calc="netGexCr" value="${calcState.netGexCr}" /></div>
+      <div class="fld"><label>Call Wall</label><input type="number" step="50" data-calc="callWall" placeholder="OI Call Wall" value="${calcState.callWall || ""}" /></div>
+      <div class="fld"><label>Put Wall</label><input type="number" step="50" data-calc="putWall" placeholder="OI Put Wall" value="${calcState.putWall || ""}" /></div>
+      <div class="fld"><label>Lots</label><input type="number" step="1" min="1" max="50" data-calc="lots" value="${calcState.lots}" /></div>
+    </div>
+  `;
+    if (!hasReal) {
+      box.innerHTML = `${fieldsHtml}<div class="empty">Angel One API login ke baad real Spot, Option LTP, 5m ATR, Greeks aur OI Walls yahan auto-sync honge \u2014 koi fake ya simulated price nahi dikhaya ja raha hai.</div>`;
+      return;
+    }
     const br = computeSmartSlTpBreakdown({
       side: calcState.side,
       spot: calcState.spot,
@@ -13557,7 +13574,7 @@ Kya aap live trading ARM karna chahte hain?`
       delta: calcState.delta,
       gamma: calcState.gamma,
       thetaDaily: calcState.theta,
-      atr5m: calcState.atr,
+      atr5m: calcState.atr || calcState.spot * 16e-4,
       slMult: calcState.slMult,
       tpR: calcState.tpR,
       dteDays: calcState.dte,
@@ -13580,22 +13597,8 @@ Kya aap live trading ARM karna chahte hain?`
     const cT1 = estimateIndiaOptionsCosts({ entryPrice: br.entry, exitPrice: br.t1, quantity: qty });
     const cT2 = estimateIndiaOptionsCosts({ entryPrice: br.entry, exitPrice: br.t2, quantity: qty });
     const cT3 = estimateIndiaOptionsCosts({ entryPrice: br.entry, exitPrice: br.t3, quantity: qty });
-    const tag = $("#calcModeTag");
-    if (tag) tag.textContent = calcState.dirty ? "MANUAL WHAT-IF" : S.connected ? "LIVE AUTO-SYNC" : "08-DEC READY";
     box.innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:10px">
-      <div class="fld"><label>Symbol</label><select data-calc="sym"><option value="NIFTY" ${calcState.sym === "NIFTY" ? "selected" : ""}>NIFTY (65)</option><option value="BANKNIFTY" ${calcState.sym === "BANKNIFTY" ? "selected" : ""}>BANKNIFTY (30)</option></select></div>
-      <div class="fld"><label>Side</label><select data-calc="side"><option value="BUY_CE" ${calcState.side === "BUY_CE" ? "selected" : ""}>\u25B2 BUY CE</option><option value="BUY_PE" ${calcState.side === "BUY_PE" ? "selected" : ""}>\u25BC BUY PE</option></select></div>
-      <div class="fld"><label>Spot</label><input type="number" step="0.5" data-calc="spot" value="${calcState.spot}" /></div>
-      <div class="fld"><label>Entry \u20B9</label><input type="number" step="0.5" data-calc="entry" value="${calcState.entry}" /></div>
-      <div class="fld"><label>|Delta|</label><input type="number" step="0.02" min="0.15" max="0.95" data-calc="delta" value="${calcState.delta}" /></div>
-      <div class="fld"><label>5m ATR (pt)</label><input type="number" step="1" min="5" data-calc="atr" value="${calcState.atr}" /></div>
-      <div class="fld"><label>SL \xD7 ATR</label><input type="number" step="0.1" min="0.6" max="3" data-calc="slMult" value="${calcState.slMult}" /></div>
-      <div class="fld"><label>Net GEX Cr</label><input type="number" step="500" data-calc="netGexCr" value="${calcState.netGexCr}" /></div>
-      <div class="fld"><label>Call Wall</label><input type="number" step="50" data-calc="callWall" value="${calcState.callWall}" /></div>
-      <div class="fld"><label>Put Wall</label><input type="number" step="50" data-calc="putWall" value="${calcState.putWall}" /></div>
-      <div class="fld"><label>Lots</label><input type="number" step="1" min="1" max="50" data-calc="lots" value="${calcState.lots}" /></div>
-    </div>
+    ${fieldsHtml}
     <div class="lvl">
       <div><i>Entry Band</i><b class="mono">${fmt(br.entryLo, 1)}\u2013${fmt(br.entryHi, 1)}</b></div>
       <div><i>Option SL</i><b class="mono" style="color:#FF4757">\u20B9${fmt(br.sl, 2)} (Spot ${br.underlyingSL})</b></div>
